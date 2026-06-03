@@ -13,16 +13,16 @@ It is a simple human readable alternative to UUIDs that it is derived from the l
 
 Using [lazy.nvim](https://github.com/folke/lazy.nvim):
 
-```jsonc
+```lua
 {
     "Souvlaki42/tasks.nvim",
     opts = {
-      // you can change these
+      -- you can change these
       dir_name = "tasks",
       match_header = "TODO:"
     },
     keys = {
-        // you can also change these
+        -- you can also change these
         {"<leader>tc", "<cmd>TasksCreate<cr>"},
         {"<leader>to", "<cmd>TasksOpen<cr>"}
     }
