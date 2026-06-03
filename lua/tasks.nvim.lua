@@ -72,15 +72,7 @@ function M.TasksOpen(huid)
 end
 
 function M.setup(opts)
-	vim.api.nvim_create_user_command("TasksCreate", M.TasksCreate, {})
-	vim.api.nvim_create_user_command("TasksOpen", M.TasksOpen, {})
-
-	if opts.dir_name then
-		M.opts.dir_name = opts.dir_name
-	end
-	if opts.match_header then
-		M.opts.match_header = opts.match_header
-	end
+	M.opts = vim.tbl_deep_extend("force", M.opts, opts or {})
 end
 
 return M
