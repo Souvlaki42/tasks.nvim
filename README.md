@@ -16,16 +16,16 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim):
 ```lua
 {
     "Souvlaki42/tasks.nvim",
-    opts = {
-      -- you can change these
-      dir_name = "tasks",
-      match_header = "TODO:"
-    },
-    keys = {
-        -- you can also change these
-        {"<leader>tc", "<cmd>TasksCreate<cr>"},
-        {"<leader>to", "<cmd>TasksOpen<cr>"}
-    }
+        opts = {
+            -- you can change these
+                dir_name = "tasks",
+            match_header = "TODO:"
+        },
+        -- you can change these too
+            config = function()
+			vim.keymap.set("n", "<leader>tc", "<cmd>TasksCreate<cr>", { desc = "Create task from TODO comment" })
+			vim.keymap.set("n", "<leader>to", "<cmd>TasksOpen<cr>", { desc = "Open task HUID reference's task file" })
+            end,
 }
 ```
 
