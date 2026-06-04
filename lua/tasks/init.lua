@@ -49,10 +49,12 @@ function M.TasksCreate()
 	local task_file = vim.fs.joinpath(task_path, "TASK.md")
 	local task_contents = { string.format("# %s", suffix), "", "- STATUS: OPEN", "- PRIORITY: 50", "" }
 	vim.fn.writefile(task_contents, task_file)
-	M.TasksOpen(huid)
+	M.TasksOpen({ args = { huid } })
 end
 
-function M.TasksOpen(huid)
+function M.TasksOpen(opts)
+	local huid = opts.args[1]
+
 	local db_path = TasksDatabase()
 	if not db_path then
 		print("Failed to find db path")
